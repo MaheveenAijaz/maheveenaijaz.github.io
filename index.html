@@ -26,6 +26,8 @@
       color: inherit;
     }
 
+    /* HERO */
+
     .hero {
       min-height: 480px;
       background: #101d35;
@@ -84,6 +86,8 @@
       color: #101d35;
     }
 
+    /* NAVIGATION */
+
     nav {
       background: white;
       padding: 16px 20px;
@@ -105,6 +109,8 @@
     nav a:hover {
       color: #9a7545;
     }
+
+    /* GENERAL SECTIONS */
 
     section {
       max-width: 1050px;
@@ -132,6 +138,8 @@
       font-size: 16px;
     }
 
+    /* EDUCATION */
+
     .education-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -155,6 +163,8 @@
       font-size: 14px;
       color: #606b79;
     }
+
+    /* PROJECTS */
 
     .projects {
       display: grid;
@@ -207,6 +217,8 @@
       text-decoration: underline;
     }
 
+    /* PROJECT SCREENSHOTS */
+
     .project-images {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -241,6 +253,8 @@
       color: #536174;
     }
 
+    /* EXPERIENCE */
+
     .timeline {
       border-left: 2px solid #d8dee8;
       padding-left: 25px;
@@ -274,29 +288,24 @@
       color: #606b79;
     }
 
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+    /* SKILLS - ORIGINAL PILL STYLE */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .skill-card {
+    .skills span {
       background: white;
-      border: 1px solid #e5e8ed;
-      border-radius: 10px;
-      padding: 22px;
+      border: 1px solid #dfe5ec;
+      padding: 9px 15px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #404b5c;
     }
 
-    .skill-card h3 {
-      color: #172943;
-      font-size: 16px;
-      margin-bottom: 9px;
-    }
-
-    .skill-card p {
-      font-size: 14px;
-      color: #606b79;
-    }
+    /* CONTACT */
 
     .contact {
       text-align: center;
@@ -342,6 +351,8 @@
       font-size: 12px;
     }
 
+    /* MOBILE RESPONSIVENESS */
+
     @media (max-width: 650px) {
       .hero h1 {
         font-size: 32px;
@@ -352,7 +363,6 @@
       }
 
       .education-grid,
-      .skills-grid,
       .project-images {
         grid-template-columns: 1fr;
       }
@@ -365,10 +375,13 @@
         padding: 55px 20px;
       }
     }
+
   </style>
 </head>
 
 <body>
+
+  <!-- HERO -->
 
   <header class="hero">
     <div class="logo">MA</div>
@@ -387,6 +400,8 @@
     </div>
   </header>
 
+  <!-- NAVIGATION -->
+
   <nav>
     <a href="#about">About</a>
     <a href="#education">Education</a>
@@ -395,6 +410,8 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+
+  <!-- ABOUT -->
 
   <section id="about">
     <div class="section-label">INTRODUCTION</div>
@@ -415,6 +432,8 @@
       create meaningful value and support better decision-making.
     </p>
   </section>
+
+  <!-- EDUCATION -->
 
   <section id="education">
     <div class="section-label">ACADEMIC BACKGROUND</div>
@@ -444,13 +463,15 @@
     </div>
   </section>
 
+  <!-- PROJECTS -->
+
   <section id="projects">
     <div class="section-label">SELECTED WORK</div>
     <h2>Projects</h2>
 
     <div class="projects">
 
-      <!-- Local AI Agent -->
+      <!-- LOCAL AI AGENT -->
 
       <div class="project">
         <h3>Local AI Agent</h3>
@@ -479,7 +500,7 @@
         </a>
       </div>
 
-      <!-- AI Medical Image Classifier -->
+      <!-- AI MEDICAL IMAGE CLASSIFIER -->
 
       <div class="project">
         <h3>AI Medical Image Classifier</h3>
@@ -502,7 +523,7 @@
         </div>
       </div>
 
-      <!-- Retail Inventory Management System -->
+      <!-- RETAIL INVENTORY MANAGEMENT SYSTEM -->
 
       <div class="project">
         <h3>Retail Inventory Management System</h3>
@@ -518,43 +539,43 @@
         <div class="project-images">
 
           <figure>
-            <img src="images/01_Main_Dashboard.png"
+            <img src="01_Main_Dashboard.png"
                  alt="Retail Inventory Main Dashboard">
             <figcaption>Main Dashboard</figcaption>
           </figure>
 
           <figure>
-            <img src="images/02_Products_List.png"
+            <img src="02_Products_List.png"
                  alt="Retail Inventory Products List">
             <figcaption>Products List</figcaption>
           </figure>
 
           <figure>
-            <img src="images/03_Product_Details.png"
+            <img src="03_Product_Details.png"
                  alt="Retail Inventory Product Details">
             <figcaption>Product Details</figcaption>
           </figure>
 
           <figure>
-            <img src="images/04_Stock_Transactions.png"
+            <img src="04_Stock_Transactions.png"
                  alt="Retail Inventory Stock Transactions">
             <figcaption>Stock Transactions</figcaption>
           </figure>
 
           <figure>
-            <img src="images/05_Suppliers_List.png"
+            <img src="05_Suppliers_List.png"
                  alt="Retail Inventory Suppliers List">
             <figcaption>Suppliers List</figcaption>
           </figure>
 
           <figure>
-            <img src="images/06_Products_Table_Stock_Status.png"
+            <img src="06_Products_Table_Stock_Status.png"
                  alt="Retail Inventory Stock Status">
             <figcaption>Product Stock Status</figcaption>
           </figure>
 
           <figure>
-            <img src="images/07_Email_Automation.png"
+            <img src="07_Email_Automation.png"
                  alt="Retail Inventory Email Automation">
             <figcaption>Email Automation</figcaption>
           </figure>
@@ -571,6 +592,8 @@
 
     </div>
   </section>
+
+  <!-- EXPERIENCE & INVOLVEMENT -->
 
   <section id="experience">
     <div class="section-label">LEARNING & INVOLVEMENT</div>
@@ -624,34 +647,33 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
+
   <section id="skills">
-    <div class="section-label">CAPABILITIES</div>
+    <div class="section-label">WHAT I WORK WITH</div>
     <h2>Skills & Interests</h2>
 
-    <div class="skills-grid">
-
-      <div class="skill-card">
-        <h3>Programming & Development</h3>
-        <p>Python, SQL, HTML, JavaScript, Flask</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>AI & Data</h3>
-        <p>Machine Learning, TensorFlow, Data Processing, ChromaDB</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>Databases & Tools</h3>
-        <p>MySQL, SQLite, Git, GitHub, Ollama</p>
-      </div>
-
-      <div class="skill-card">
-        <h3>Business & Productivity Tools</h3>
-        <p>Google Sheets, AppSheet, Microsoft Office</p>
-      </div>
-
+    <div class="skills">
+      <span>Python</span>
+      <span>SQL</span>
+      <span>HTML</span>
+      <span>JavaScript</span>
+      <span>MySQL</span>
+      <span>SQLite</span>
+      <span>Google Sheets</span>
+      <span>AppSheet</span>
+      <span>Flask</span>
+      <span>Git & GitHub</span>
+      <span>Artificial Intelligence</span>
+      <span>Machine Learning</span>
+      <span>Business Analysis</span>
+      <span>Technology Management</span>
+      <span>Business Strategy</span>
+      <span>Innovation</span>
     </div>
   </section>
+
+  <!-- CONTACT -->
 
   <section class="contact" id="contact">
     <div class="section-label">LET'S CONNECT</div>
@@ -663,6 +685,7 @@
     </p>
 
     <div class="contact-links">
+
       <a href="https://mail.google.com/mail/?view=cm&to=maheveenaijaz@gmail.com"
          target="_blank" rel="noopener noreferrer">Email</a>
 
@@ -671,8 +694,11 @@
 
       <a href="https://github.com/MaheveenAijaz"
          target="_blank" rel="noopener noreferrer">GitHub</a>
+
     </div>
   </section>
+
+  <!-- FOOTER -->
 
   <footer>
     © 2026 Maheveen Aijaz | Personal Portfolio
