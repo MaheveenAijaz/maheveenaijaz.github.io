@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maheveen Aijaz | Portfolio</title>
 <meta name="description" content="Personal portfolio of Maheveen Aijaz, Computer Science graduate interested in technology, business strategy and innovation.">
+
 <style>
 :root {
   --navy: #172b43;
@@ -296,18 +297,41 @@ section h2 {
   font-size: 14px;
 }
 
-/* SKILLS */
+/* SKILLS & INTERESTS */
 
-.skills {
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.skill-category {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 5px;
+  padding: 24px;
+}
+
+.skill-category h3 {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: normal;
+  margin-bottom: 16px;
+}
+
+.skill-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.skills span {
-  background: white;
-  border: 1px solid #dfe5ec;
-  padding: 9px 15px;
+.skill-tags span {
+  display: inline-block;
+  background: #edf2f7;
+  color: #405873;
+  padding: 8px 12px;
   border-radius: 4px;
   font-size: 13px;
 }
@@ -370,7 +394,8 @@ footer {
   }
 
   .details,
-  .project-images {
+  .project-images,
+  .skills-grid {
     grid-template-columns: 1fr;
   }
 
@@ -713,29 +738,54 @@ footer {
   </div>
 </section>
 
-<!-- SKILLS -->
+<!-- SKILLS & INTERESTS -->
 
 <section id="skills">
   <div class="section-label">WHAT I WORK WITH</div>
   <h2>Skills & Interests</h2>
 
-  <div class="skills">
-    <span>Python</span>
-    <span>SQL</span>
-    <span>HTML</span>
-    <span>JavaScript</span>
-    <span>MySQL</span>
-    <span>SQLite</span>
-    <span>Google Sheets</span>
-    <span>AppSheet</span>
-    <span>Flask</span>
-    <span>Git & GitHub</span>
-    <span>Artificial Intelligence</span>
-    <span>Machine Learning</span>
-    <span>Business Analysis</span>
-    <span>Technology Management</span>
-    <span>Business Strategy</span>
-    <span>Innovation</span>
+  <div class="skills-grid">
+
+    <div class="skill-category">
+      <h3>Programming</h3>
+      <div class="skill-tags">
+        <span>Python</span>
+        <span>SQL</span>
+        <span>HTML</span>
+        <span>JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Data & Productivity</h3>
+      <div class="skill-tags">
+        <span>MySQL</span>
+        <span>SQLite</span>
+        <span>Google Sheets</span>
+        <span>AppSheet</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Technology</h3>
+      <div class="skill-tags">
+        <span>Flask</span>
+        <span>Git & GitHub</span>
+        <span>Artificial Intelligence</span>
+        <span>Machine Learning</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Business & Strategy</h3>
+      <div class="skill-tags">
+        <span>Business Analysis</span>
+        <span>Technology Management</span>
+        <span>Business Strategy</span>
+        <span>Innovation</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
