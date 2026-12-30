@@ -23,7 +23,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: Arial, sans-serif;
@@ -31,6 +33,8 @@ body {
   color: var(--text);
   line-height: 1.7;
 }
+
+/* NAVIGATION */
 
 nav {
   display: flex;
@@ -58,7 +62,11 @@ nav a {
   font-size: 13px;
 }
 
-nav a:hover { color: var(--blue); }
+nav a:hover {
+  color: var(--blue);
+}
+
+/* HERO */
 
 .hero {
   background: var(--navy);
@@ -94,7 +102,9 @@ nav a:hover { color: var(--blue); }
   font-size: 15px;
 }
 
-.hero-buttons { margin-top: 30px; }
+.hero-buttons {
+  margin-top: 30px;
+}
 
 .btn {
   display: inline-block;
@@ -112,6 +122,8 @@ nav a:hover { color: var(--blue); }
   color: white;
   border: 1px solid #aabbd0;
 }
+
+/* GENERAL SECTIONS */
 
 section {
   max-width: 1050px;
@@ -134,6 +146,8 @@ section h2 {
   font-weight: normal;
   margin-bottom: 25px;
 }
+
+/* ABOUT */
 
 .about-text {
   max-width: 780px;
@@ -160,12 +174,18 @@ section h2 {
   margin-bottom: 5px;
 }
 
-/* PROJECTS */
+/* PROJECTS - VERTICAL LAYOUT */
 
 .projects {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 25px;
+}
+
+.projects > .project {
+  width: 100%;
+  grid-column: auto;
 }
 
 .project {
@@ -187,7 +207,9 @@ section h2 {
   font-size: 14px;
 }
 
-.tags { margin-top: 17px; }
+.tags {
+  margin-top: 17px;
+}
 
 .tags span {
   display: inline-block;
@@ -199,23 +221,28 @@ section h2 {
   margin: 3px 3px 3px 0;
 }
 
-.project a, .contact a {
+.project a,
+.contact a {
   color: var(--blue);
   text-decoration: none;
   font-size: 13px;
   font-weight: bold;
 }
 
-.project a { display: inline-block; margin-top: 18px; }
+.project a {
+  display: inline-block;
+  margin-top: 18px;
+}
 
-.project a:hover, .contact a:hover {
+.project a:hover,
+.contact a:hover {
   text-decoration: underline;
 }
 
 /* PROJECT SCREENSHOTS */
 
 .project.featured {
-  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .project-images {
@@ -295,7 +322,9 @@ section h2 {
   padding: 65px 10%;
 }
 
-.contact h2 { color: white; }
+.contact h2 {
+  color: white;
+}
 
 .contact p {
   color: #d5dfeb;
@@ -307,6 +336,8 @@ section h2 {
   margin-right: 22px;
 }
 
+/* FOOTER */
+
 footer {
   background: #102136;
   text-align: center;
@@ -315,20 +346,50 @@ footer {
   padding: 20px;
 }
 
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 650px) {
-  nav { padding: 15px 5%; }
-  nav a { margin-left: 9px; font-size: 11px; }
-  .logo { font-size: 16px; }
-  .hero { padding: 75px 7%; }
-  section { padding: 50px 7%; }
-  .projects, .details, .project-images {
+  nav {
+    padding: 15px 5%;
+  }
+
+  nav a {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding: 75px 7%;
+  }
+
+  section {
+    padding: 50px 7%;
+  }
+
+  .details,
+  .project-images {
     grid-template-columns: 1fr;
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects > .project {
+    width: 100%;
   }
 }
 </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
 
 <nav>
   <div class="logo">MA.</div>
@@ -341,6 +402,8 @@ footer {
   </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero">
   <div class="eyebrow">PERSONAL PORTFOLIO</div>
   <h1>Maheveen<br>Aijaz.</h1>
@@ -350,15 +413,19 @@ footer {
     and innovative thinking can address real-world challenges and
     create meaningful business outcomes.
   </p>
+
   <div class="hero-buttons">
     <a class="btn" href="#projects">Explore My Projects</a>
     <a class="btn btn-outline" href="#contact">Get In Touch</a>
   </div>
 </header>
 
+<!-- ABOUT -->
+
 <section id="about">
   <div class="section-label">GET TO KNOW ME</div>
   <h2>About Me</h2>
+
   <p class="about-text">
     I am a Computer Science graduate from Jyothishmathi Institute of
     Technology and Science, with a strong interest in technology,
@@ -378,14 +445,17 @@ footer {
       <strong>Education</strong>
       B.Tech, Computer Science and Engineering
     </div>
+
     <div class="detail">
       <strong>Institution</strong>
       Jyothishmathi Institute of Technology and Science
     </div>
+
     <div class="detail">
       <strong>Academic Performance</strong>
       CGPA: 8.8 / 10
     </div>
+
     <div class="detail">
       <strong>Areas of Interest</strong>
       Business Strategy, AI and Technology Management
@@ -393,13 +463,15 @@ footer {
   </div>
 </section>
 
+<!-- PROJECTS -->
+
 <section id="projects">
   <div class="section-label">MY WORK</div>
   <h2>Selected Projects</h2>
 
   <div class="projects">
 
-    <!-- FIRST PROJECT: RETAIL INVENTORY -->
+    <!-- RETAIL INVENTORY MANAGEMENT SYSTEM -->
 
     <div class="project featured">
       <h3>Retail Inventory Management System</h3>
@@ -469,10 +541,11 @@ footer {
       </div>
     </div>
 
-    <!-- SECOND PROJECT: LOCAL AI AGENT -->
+    <!-- LOCAL AI AGENT -->
 
     <div class="project">
       <h3>Local AI Agent</h3>
+
       <p>
         Developed an academic AI-powered document analysis application
         that allows users to interact with their documents and retrieve
@@ -481,20 +554,25 @@ footer {
       </p>
 
       <div class="project-images">
+
         <figure>
-          <img src="AI_Agent_Main.png.png" alt="Local AI Agent main interface">
+          <img src="AI_Agent_Main.png.png"
+               alt="Local AI Agent main interface">
           <figcaption>Main Interface</figcaption>
         </figure>
 
         <figure>
-          <img src="AI_Agent_Response.png.png" alt="Local AI Agent response">
+          <img src="AI_Agent_Response.png.png"
+               alt="Local AI Agent response">
           <figcaption>AI Response</figcaption>
         </figure>
 
         <figure>
-          <img src="AI_Agent_Document.png.png" alt="Local AI Agent document interface">
+          <img src="AI_Agent_Document.png.png"
+               alt="Local AI Agent document interface">
           <figcaption>Document Interface</figcaption>
         </figure>
+
       </div>
 
       <div class="tags">
@@ -504,21 +582,24 @@ footer {
         <span>ChromaDB</span>
         <span>Ollama</span>
       </div>
+
       <a href="https://github.com/MaheveenAijaz/Local-AI-Agent"
          target="_blank" rel="noopener noreferrer">
         View on GitHub →
       </a>
     </div>
 
-    <!-- THIRD PROJECT: MEDICAL IMAGE CLASSIFIER -->
+    <!-- AI MEDICAL IMAGE CLASSIFIER -->
 
     <div class="project">
       <h3>AI Medical Image Classifier</h3>
+
       <p>
         Developed a machine learning project to classify medical
         images into normal and pneumonia categories using a
         deep learning approach.
       </p>
+
       <div class="tags">
         <span>Python</span>
         <span>TensorFlow</span>
@@ -536,9 +617,14 @@ footer {
   <h2>Business Case Study</h2>
 
   <div class="project featured">
-    <div class="section-label">STRATEGY CONSULTING VIRTUAL EXPERIENCE</div>
 
-    <h3>BeyondTech: Evaluating an Installment Financing Strategy</h3>
+    <div class="section-label">
+      STRATEGY CONSULTING VIRTUAL EXPERIENCE
+    </div>
+
+    <h3>
+      BeyondTech: Evaluating an Installment Financing Strategy
+    </h3>
 
     <p>
       Explored whether installment financing could help BeyondTech improve
@@ -548,6 +634,7 @@ footer {
     </p>
 
     <div class="details">
+
       <div class="detail">
         <strong>Business Challenge</strong>
         Assess the potential benefits and financial risks of introducing
@@ -576,10 +663,14 @@ footer {
         customers, supported by affordability checks, clear repayment terms
         and regular monitoring of financial performance.
       </div>
+
     </div>
 
     <p style="margin-top:22px;">
-      <strong style="color:var(--navy);">Expected Business Impact</strong><br>
+      <strong style="color:var(--navy);">
+        Expected Business Impact
+      </strong>
+      <br>
       The proposed pilot could improve affordability, attract new customers
       and strengthen competitiveness. Monitoring repayment performance,
       profitability and cash flow would help manage credit risk and protect
@@ -593,8 +684,11 @@ footer {
       <span>Risk Assessment</span>
       <span>Strategic Recommendation</span>
     </div>
+
   </div>
 </section>
+
+<!-- EXPERIENCE -->
 
 <section id="experience">
   <div class="section-label">MY JOURNEY</div>
@@ -603,7 +697,10 @@ footer {
   <div class="timeline-item">
     <h3>Microsoft Azure AI Virtual Internship</h3>
     <p>Edunet Foundation | AICTE</p>
-    <p>Virtual internship focused on Microsoft Azure AI and artificial intelligence.</p>
+    <p>
+      Virtual internship focused on Microsoft Azure AI and
+      artificial intelligence.
+    </p>
   </div>
 
   <div class="timeline-item">
@@ -631,9 +728,12 @@ footer {
   </div>
 </section>
 
+<!-- SKILLS -->
+
 <section id="skills">
   <div class="section-label">WHAT I WORK WITH</div>
   <h2>Skills & Interests</h2>
+
   <div class="skills">
     <span>Python</span>
     <span>SQL</span>
@@ -654,20 +754,28 @@ footer {
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section class="contact" id="contact">
   <div class="section-label">LET'S CONNECT</div>
   <h2>Get In Touch</h2>
+
   <p>
     I am always interested in learning, exploring new ideas
     and connecting with people working across technology and business.
   </p>
+
   <a href="https://mail.google.com/mail/?view=cm&to=maheveenaijaz@gmail.com"
      target="_blank" rel="noopener noreferrer">Email</a>
+
   <a href="https://www.linkedin.com/in/maheveen-aijaz-a38896319/"
      target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
   <a href="https://github.com/MaheveenAijaz"
      target="_blank" rel="noopener noreferrer">GitHub</a>
 </section>
+
+<!-- FOOTER -->
 
 <footer>
   © 2026 Maheveen Aijaz | Personal Portfolio
