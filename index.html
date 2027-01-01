@@ -15,7 +15,7 @@
   --text: #303b49;
   --muted: #718096;
   --white: #ffffff;
-} 
+}
 
 * {
   margin: 0;
@@ -174,7 +174,7 @@ section h2 {
   margin-bottom: 5px;
 }
 
-/* PROJECTS - VERTICAL LAYOUT */
+/* PROJECTS */
 
 .projects {
   display: flex;
@@ -267,6 +267,7 @@ section h2 {
   object-fit: contain;
   background: #f0f2f5;
   transition: transform 0.3s ease;
+  cursor: zoom-in;
 }
 
 .project-images img:hover {
@@ -277,6 +278,66 @@ section h2 {
   padding: 9px 11px;
   color: #647181;
   font-size: 12px;
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 15, 25, 0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 30px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  display: block;
+  max-width: min(92vw, 1400px);
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: white;
+  border-radius: 5px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lightbox-caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 12px;
+  color: white;
+  text-align: center;
+  font-size: 13px;
+}
+
+body.lightbox-open {
+  overflow: hidden;
 }
 
 /* EXPERIENCE */
@@ -297,7 +358,7 @@ section h2 {
   font-size: 14px;
 }
 
-/* SKILLS & INTERESTS */
+/* SKILLS */
 
 .skills-grid {
   display: grid;
@@ -374,6 +435,8 @@ footer {
 @media (max-width: 650px) {
   nav {
     padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   nav a {
@@ -422,6 +485,8 @@ footer {
     <a href="#projects">Projects</a>
     <a href="#case-study">Case Study</a>
     <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -607,7 +672,7 @@ footer {
       <h3>AI Medical Image Classifier</h3>
 
       <p>
-        Developed a deep learning model using TensorFlow to classify chest X-ray **images** into Normal and Pneumonia categories. Trained and evaluated the model on a dataset of 5,216 images, achieving 99.48% training accuracy and 87.50% validation accuracy. This project provided practical experience in image classification, model evaluation and machine learning.
+        Developed a deep learning model using TensorFlow to classify chest X-ray images into Normal and Pneumonia categories. Trained and evaluated the model on a dataset of 5,216 images, achieving 99.48% training accuracy and 87.50% validation accuracy. This project provided practical experience in image classification, model evaluation and machine learning.
       </p>
 
       <div class="tags">
@@ -695,8 +760,6 @@ footer {
       <span>Strategic Recommendation</span>
     </div>
 
-    <!-- NEW: PRESENTATION LINK -->
-
     <a href="BeyondTech_Installment_Financing_Case_Study.pptx"
        target="_blank" rel="noopener noreferrer">
       View Case Study Presentation →
@@ -742,7 +805,7 @@ footer {
     </p>
   </div>
 </section>
-  
+
 <!-- CERTIFICATIONS & LEARNING -->
 
 <section id="certifications">
@@ -768,7 +831,6 @@ footer {
 
   </div>
 </section>
-
 
 <!-- SKILLS & INTERESTS -->
 
@@ -846,6 +908,105 @@ footer {
 <footer>
   © 2026 Maheveen Aijaz | Personal Portfolio
 </footer>
+
+<!-- LIGHTBOX JAVASCRIPT -->
+
+<script>
+(() => {
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Enlarged project screenshot");
+
+  lightbox.innerHTML = `
+    <button class="lightbox-close"
+            type="button"
+            aria-label="Close enlarged image">&times;</button>
+    <img src="" alt="">
+    <p class="lightbox-caption" aria-live="polite"></p>
+  `;
+
+  document.body.appendChild(lightbox);
+
+  const enlargedImage = lightbox.querySelector("img");
+  const closeButton = lightbox.querySelector(".lightbox-close");
+  const caption = lightbox.querySelector(".lightbox-caption");
+
+  let previouslyFocusedElement = null;
+
+  function openLightbox(image) {
+    previouslyFocusedElement = document.activeElement;
+
+    enlargedImage.src = image.currentSrc || image.src;
+    enlargedImage.alt = image.alt || "Enlarged project screenshot";
+
+    caption.textContent =
+      image.closest("figure")?.querySelector("figcaption")?.textContent ||
+      image.alt || "";
+
+    lightbox.classList.add("active");
+    document.body.classList.add("lightbox-open");
+
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.classList.remove("lightbox-open");
+
+    enlargedImage.removeAttribute("src");
+    caption.textContent = "";
+
+    if (previouslyFocusedElement) {
+      previouslyFocusedElement.focus();
+    }
+  }
+
+  // Applies to every image in both project galleries.
+
+  document.querySelectorAll(".project-images img").forEach(image => {
+
+    image.addEventListener("click", () => {
+      openLightbox(image);
+    });
+
+    image.setAttribute("tabindex", "0");
+    image.setAttribute("role", "button");
+
+    image.setAttribute(
+      "aria-label",
+      `Enlarge ${image.alt || "project screenshot"}`
+    );
+
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(image);
+      }
+    });
+
+  });
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (
+      event.key === "Escape" &&
+      lightbox.classList.contains("active")
+    ) {
+      closeLightbox();
+    }
+  });
+
+})();
+</script>
 
 </body>
 </html>
